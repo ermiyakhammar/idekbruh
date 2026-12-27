@@ -22,8 +22,8 @@
 :root[data-theme="blue"]{--bg:#f4f8ff;--bg2:#ffffff;--bg3:#ebf2fd;--bg4:#dde8fa;--border:rgba(15,45,110,0.08);--border2:rgba(15,45,110,0.15);--text:#0f1a2e;--text2:#55627a;--text3:#9eabc2;--accent:#2563eb;}
 :root[data-theme="red"]{--bg:#fff6f7;--bg2:#ffffff;--bg3:#fdeef0;--bg4:#f8dfe3;--border:rgba(110,15,35,0.08);--border2:rgba(110,15,35,0.15);--text:#24101a;--text2:#77606a;--text3:#c0a7b0;--accent:#e11d48;--danger:#c2410c;}
 :root[data-theme="teal"]{--bg:#f3fbf9;--bg2:#ffffff;--bg3:#e8f6f2;--bg4:#d6eee7;--border:rgba(10,80,65,0.08);--border2:rgba(10,80,65,0.15);--text:#0c211d;--text2:#56706a;--text3:#9fbab3;--accent:#0d9488;}
-:root[data-theme="classic"]{--bg:#0d0d0d;--bg2:#161616;--bg3:#1f1f1f;--bg4:#2a2a2a;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--text:#f0f0f0;--text2:#888;--text3:#444;--accent:#c8f535;--onacc:#0d0d0d;--danger:#ff4455;--silver:#aaa;--bronze:#c87533;--grid:rgba(255,255,255,0.05);color-scheme:dark;}
-:root{--adim:color-mix(in srgb,var(--accent) 11%,transparent);--ddim:color-mix(in srgb,var(--danger) 10%,transparent);--a20:color-mix(in srgb,var(--accent) 22%,transparent);--a30:color-mix(in srgb,var(--accent) 32%,transparent);--a40:color-mix(in srgb,var(--accent) 45%,transparent);--a60:color-mix(in srgb,var(--accent) 65%,transparent);}
+:root[data-theme="classic"]{--good:#c8f535;--bg:#0d0d0d;--bg2:#161616;--bg3:#1f1f1f;--bg4:#2a2a2a;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--text:#f0f0f0;--text2:#888;--text3:#444;--accent:#c8f535;--onacc:#0d0d0d;--danger:#ff4455;--silver:#aaa;--bronze:#c87533;--grid:rgba(255,255,255,0.05);color-scheme:dark;}
+:root{--good:#15803d;--gdim:color-mix(in srgb,var(--good) 12%,transparent);--adim:color-mix(in srgb,var(--accent) 11%,transparent);--ddim:color-mix(in srgb,var(--danger) 10%,transparent);--a20:color-mix(in srgb,var(--accent) 22%,transparent);--a30:color-mix(in srgb,var(--accent) 32%,transparent);--a40:color-mix(in srgb,var(--accent) 45%,transparent);--a60:color-mix(in srgb,var(--accent) 65%,transparent);}
 body,.app-hdr,.bnav,.card,input,select,.btn{transition:background-color .25s,color .25s,border-color .25s;}
 .thm-sheet{position:fixed;inset:0;z-index:10000;background:rgba(10,10,20,.35);display:none;align-items:flex-end;justify-content:center;}
 .thm-sheet.open{display:flex;}
@@ -256,6 +256,55 @@ label{display:block;font-size:12px;color:var(--text2);margin-bottom:5px;font-wei
 .seg{display:flex;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:3px;gap:3px;margin-top:6px;}
 .seg button{flex:1;padding:8px;border:none;border-radius:7px;background:transparent;color:var(--text2);font:500 13px 'Inter',sans-serif;cursor:pointer;}
 .seg button.on{background:var(--bg2);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08);}
+
+/* ═══ v3: library, templates, dashboard ═══ */
+.tpl-sec{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text2);font-weight:600;margin:18px 0 8px;}
+.tpl{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:all .15s;}
+.tpl:hover{border-color:var(--accent);}
+.tpl:active{transform:scale(.99);}
+.tpl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.tpl-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;line-height:1.05;}
+.tpl-days{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--adim);color:var(--accent);white-space:nowrap;}
+.tpl-desc{font-size:12px;color:var(--text2);margin-top:4px;}
+.tpl-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.tpl-chips span{font-size:11px;padding:3px 8px;border-radius:6px;background:var(--bg3);color:var(--text2);border:1px solid var(--border);}
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px;}
+.mode-tab{padding:14px;border-radius:14px;border:1.5px solid var(--border2);background:var(--bg2);cursor:pointer;text-align:left;color:var(--text);font-family:'Inter',sans-serif;}
+.mode-tab b{display:block;font-size:15px;}
+.mode-tab small{color:var(--text2);font-size:12px;}
+.mode-tab.on{border-color:var(--accent);background:var(--adim);}
+.expick{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rsm);color:var(--text);font:500 14px 'Inter',sans-serif;cursor:pointer;text-align:left;}
+.expick.empty{color:var(--text3);}
+.expick svg{width:16px;height:16px;stroke:var(--text2);fill:none;stroke-width:2;flex-shrink:0;}
+.mtag{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;background:var(--adim);color:var(--accent);margin-left:6px;vertical-align:1px;}
+.exsheet{position:fixed;inset:0;z-index:10001;background:rgba(10,10,20,.4);display:none;align-items:flex-end;justify-content:center;}
+.exsheet.open{display:flex;}
+.exsheet-p{width:100%;max-width:560px;height:86vh;background:var(--bg2);border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;}
+.exsheet-h{padding:14px 16px 10px;border-bottom:1px solid var(--border);}
+.chiprow{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;-webkit-overflow-scrolling:touch;}
+.chiprow::-webkit-scrollbar{display:none;}
+.chip{flex-shrink:0;padding:6px 12px;border-radius:20px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);font:500 12px 'Inter',sans-serif;cursor:pointer;}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--onacc);}
+.exlist{flex:1;overflow-y:auto;padding:4px 16px calc(20px + env(safe-area-inset-bottom,0px));}
+.exgrp{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700;margin:16px 0 4px;position:sticky;top:0;background:var(--bg2);padding:6px 0;}
+.exitem{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid var(--border);cursor:pointer;font-size:14px;}
+.exitem:active{background:var(--bg3);}
+.exitem.cur{color:var(--accent);font-weight:600;}
+.exitem small{color:var(--text3);font-size:11px;}
+.dash-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:13px 14px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center;cursor:pointer;}
+.dash-card:active{transform:scale(.99);}
+.dash-n{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dash-sub{font-size:12px;color:var(--text2);margin-top:2px;}
+.dash-row{display:flex;align-items:baseline;gap:8px;margin-top:6px;}
+.dash-e1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;line-height:1;}
+.dash-e1 small{font-family:'Inter',sans-serif;font-size:11px;font-weight:500;color:var(--text2);margin-left:2px;}
+.dchg{font-size:12px;font-weight:700;padding:2px 7px;border-radius:20px;}
+.dchg.up{background:var(--gdim);color:var(--good);}
+.dchg.dn{background:var(--ddim);color:var(--danger);}
+.dchg.eq{background:var(--bg3);color:var(--text2);}
+.stall{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;background:color-mix(in srgb,#f59e0b 16%,transparent);color:#b45309;}
+:root[data-theme="classic"] .stall{color:#fbbf24;}
+.spark{width:92px;height:40px;}
 </style>
 </head>
 <body>
@@ -299,22 +348,31 @@ label{display:block;font-size:12px;color:var(--text2);margin-bottom:5px;font-wei
   <div id="bs1" class="bstep active">
     <div class="bstep-hdr">
       <div class="bstep-title">Build your<br><span style="color:var(--accent)">program</span></div>
-      <p class="bstep-sub">How many days a week will you train?</p>
+      <p class="bstep-sub">Start from a ready-made split and tweak it, or build your own from scratch.</p>
     </div>
     <div class="bstep-body">
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
-        <div class="dcnt" onclick="selectDays(2)"><div class="dcnt-n">2</div><div class="dcnt-l">days/week</div></div>
-        <div class="dcnt" onclick="selectDays(3)"><div class="dcnt-n">3</div><div class="dcnt-l">days/week</div></div>
-        <div class="dcnt" onclick="selectDays(4)"><div class="dcnt-n">4</div><div class="dcnt-l">days/week</div></div>
-        <div class="dcnt" onclick="selectDays(5)"><div class="dcnt-n">5</div><div class="dcnt-l">days/week</div></div>
-        <div class="dcnt" onclick="selectDays(6)"><div class="dcnt-n">6</div><div class="dcnt-l">days/week</div></div>
+      <div class="mode-tabs">
+        <button class="mode-tab on" id="mode-tpl" onclick="setBMode('tpl')"><b>Templates</b><small>Pre-built, fully editable</small></button>
+        <button class="mode-tab" id="mode-custom" onclick="setBMode('custom')"><b>Custom</b><small>Start from a blank page</small></button>
       </div>
+      <div id="bm-tpl"></div>
+      <div id="bm-custom" style="display:none;">
+        <p class="bstep-sub" style="margin:14px 0 12px;">How many days a week will you train?</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          <div class="dcnt" onclick="selectDays(2)"><div class="dcnt-n">2</div><div class="dcnt-l">days/week</div></div>
+          <div class="dcnt" onclick="selectDays(3)"><div class="dcnt-n">3</div><div class="dcnt-l">days/week</div></div>
+          <div class="dcnt" onclick="selectDays(4)"><div class="dcnt-n">4</div><div class="dcnt-l">days/week</div></div>
+          <div class="dcnt" onclick="selectDays(5)"><div class="dcnt-n">5</div><div class="dcnt-l">days/week</div></div>
+          <div class="dcnt" onclick="selectDays(6)"><div class="dcnt-n">6</div><div class="dcnt-l">days/week</div></div>
+        </div>
+      </div>
+      <button class="btn btg btsm" id="bs1-cancel" onclick="cancelBuilder()" style="margin-top:18px;display:none;">&larr; Back to my program</button>
     </div>
   </div>
   <div id="bs2" class="bstep">
     <div class="bstep-hdr">
       <div class="bstep-title">What are you<br><span style="color:var(--accent)">training?</span></div>
-      <p class="bstep-sub">Add exercises and sets for each day.</p>
+      <p class="bstep-sub">Add exercises and sets for each day. <span style="color:var(--accent);cursor:pointer;font-weight:500;" onclick="openTemplates()">Browse templates</span></p>
     </div>
     <div class="bstep-body">
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:16px;" id="day-tabs"></div>
@@ -332,11 +390,12 @@ label{display:block;font-size:12px;color:var(--text2);margin-bottom:5px;font-wei
   <div id="bs3" class="bstep">
     <div class="bstep-hdr">
       <div class="bstep-title">Your<br><span style="color:var(--accent)">weekly split</span></div>
-      <p class="bstep-sub">Review your program. Edit any day if needed.</p>
+      <p class="bstep-sub">Review your program. Edit any day, its exercises, order or weekday.</p>
     </div>
     <div class="bstep-body">
       <div id="prog-review"></div>
       <button class="btn bta btfw" onclick="saveProgram()" style="margin-top:8px;">Lock it in &rarr;</button>
+      <button class="btn btg btsm btfw" onclick="openTemplates()" style="margin-top:10px;">&larr; Pick a different template</button>
     </div>
   </div>
 </div>
@@ -366,12 +425,7 @@ label{display:block;font-size:12px;color:var(--text2);margin-bottom:5px;font-wei
         <div id="prog-empty"></div>
       </div>
     </div>
-    <div id="tab-lb" class="tab">
-      <div class="ti">
-        <div style="margin-bottom:16px;"><label>Exercise</label><select id="lb-sel" onchange="renderLeaderboard()"></select></div>
-        <div id="lb-content"></div>
-      </div>
-    </div>
+    <div id="tab-dash" class="tab"><div class="ti" id="dash-content"></div></div>
   </div>
   <nav class="bnav">
     <button class="ni active" id="nav-today" onclick="switchTab('today',this)">
@@ -386,8 +440,8 @@ label{display:block;font-size:12px;color:var(--text2);margin-bottom:5px;font-wei
     <button class="ni" id="nav-progress" onclick="switchTab('progress',this)">
       <svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-10"/></svg>Progress
     </button>
-    <button class="ni" id="nav-lb" onclick="switchTab('lb',this)">
-      <svg viewBox="0 0 24 24"><path d="M6 9H4a1 1 0 0 0-1 1v9h4V10a1 1 0 0 0-1-1zM13 5h-2a1 1 0 0 0-1 1v13h4V6a1 1 0 0 0-1-1zM20 11h-2a1 1 0 0 0-1 1v7h4v-7a1 1 0 0 0-1-1z"/></svg>Board
+    <button class="ni" id="nav-dash" onclick="switchTab('dash',this)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard
     </button>
   </nav>
 </div>
@@ -420,7 +474,8 @@ const USERS = {
   'AJY':    'yazdani1383',
   'MMD':    'mmd1383',
   'SAH':    'sah1383',
-  'test':   'test1383'
+  'test':   'test1383',
+  'Erfan':  'erfan123123'
 };
 
 /* ═══ INIT SUPABASE ═══ */
@@ -561,7 +616,7 @@ function enterApp(){
 }
 
 /* ═══ BUILDER ═══ */
-function startBuilder(){ S.bprog=[]; S.bcur=0; showPage('pg-builder'); showBS(1); }
+function startBuilder(){ S.bprog=[]; S.bcur=0; showPage('pg-builder'); showBS(1); setBMode('tpl'); document.getElementById('bs1-cancel').style.display='none'; }
 function showBS(n){ document.querySelectorAll('.bstep').forEach(s=>s.classList.remove('active')); document.getElementById('bs'+n).classList.add('active'); }
 function selectDays(n){
   S.bdays=n; S.bprog=Array.from({length:n},(_,i)=>({label:'Day '+(i+1),name:'',exercises:[]})); S.bcur=0;
@@ -591,8 +646,24 @@ function renderDE(){
     <button class="btn btg btsm btfw" onclick="addBEx()" style="margin-top:6px;">+ Add exercise</button>`;
   initSort();
 }
-const EX_LIST=['Squat','Front squat','Hack squat','Leg press','Leg extension','Leg curl','Romanian deadlift','Deadlift','Sumo deadlift','Calf raise','Hip thrust','Bench press','Incline bench press','Decline bench press','Incline DB press','DB press','Cable fly','Pec deck','Dips','Pull-up','Chin-up','Lat pulldown','Seated cable row','Chest supported row','Barbell row','DB row','Face pull','Straight-arm pulldown','Overhead press','DB shoulder press','Lateral raise','Cable lateral raise','Rear delt fly','Shrugs','DB curl','Barbell curl','Incline DB curl','Cable curl','Hammer curl','Preacher curl','Tricep pushdown','Skull crushers','Overhead tricep extension','Close grip bench','Cable overhead extension','Plank','Ab wheel','Cable crunch','Hanging leg raise'];
-function exOpts(sel){return'<option value="">-- Select or type custom --</option>'+EX_LIST.map(e=>'<option value="'+e+'"'+(e===sel?' selected':'')+'>'+e+'</option>').join('');}
+const EX_LIB=[
+  ['Chest',['Incline DB press','Incline smith press','Incline bench press','Bench press','DB press','Machine chest press','Decline bench press','Cable fly','Low to high cable fly','Pec deck','Dips']],
+  ['Lats',['Lat pulldown','Neutral grip pulldown','Single arm lat pulldown','Pull-up','Chin-up','Straight-arm pulldown']],
+  ['Upper back',['Chest supported row','Seated cable row','H machine row','T-bar row','DB row','Barbell row','Face pull','Reverse pec deck']],
+  ['Shoulders',['Lateral raise','Cable lateral raise','Incline bench DB lateral raise','Machine lateral raise','Rear delt fly','DB shoulder press','Overhead press']],
+  ['Traps & neck',['Shrugs','DB shrugs','Farmer\'s carry','Neck flexion','Neck extension']],
+  ['Biceps',['Barbell curl','DB curl','Incline DB curl','Cable curl','Bayesian curl','Preacher curl','Spider curl']],
+  ['Triceps',['Tricep pushdown','Single arm pushdown','Overhead tricep extension','Cable overhead extension','BTN triceps extension','Skull crushers','Close grip bench']],
+  ['Forearms',['Hammer curl','Reverse curl','Reverse cable curl','Wrist curl','Reverse wrist curl','Dead hang']],
+  ['Quads',['Squat','Front squat','Hack squat','Leg press','Leg extension','Bulgarian split squat']],
+  ['Hamstrings & glutes',['Romanian deadlift','Deadlift','Sumo deadlift','Leg curl','Seated leg curl','Hip thrust','Back extension']],
+  ['Calves',['Calf raise','Seated calf raise']],
+  ['Core',['Plank','Ab wheel','Cable crunch','Hanging leg raise']]
+];
+const EX_LIST=EX_LIB.flatMap(g=>g[1]);
+const EX_MUSCLE={}; EX_LIB.forEach(([g,l])=>l.forEach(e=>EX_MUSCLE[e]=g));
+function muscleOf(n){ if(EX_MUSCLE[n]) return EX_MUSCLE[n]; const k=Object.keys(EX_MUSCLE).find(e=>e.toLowerCase()===String(n||'').toLowerCase()); return k?EX_MUSCLE[k]:'Other'; }
+function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function renderBEL(){
   const day=S.bprog[S.bcur];
   if(!day.exercises.length) return'<div style="color:var(--text3);font-size:13px;padding:6px 0 4px;">No exercises yet.</div>';
@@ -605,9 +676,7 @@ function renderBEL(){
       +'<button type="button" onclick="mvBEx('+ei+',1)" '+(ei===n-1?'disabled':'')+' aria-label="Move down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>'
       +'<div class="bex-main"><div class="bex-num">#'+(ei+1)+'</div>'
       +'<div style="margin-bottom:10px;">'
-      +'<label style="margin-bottom:4px;">Exercise</label>'
-      +'<select onchange="setBExName('+ei+',this.value)" style="margin-bottom:6px;">'+exOpts(isCustom?'':ex.name)+'</select>'
-      +'<input type="text" value="'+(isCustom?ex.name:'')+'" placeholder="Or type a custom exercise..." oninput="setBExCustom('+ei+',this.value)" style="font-size:13px;">'
+      +'<button type="button" class="expick'+(ex.name?'':' empty')+'" onclick="openExSheet('+ei+')"><span>'+(ex.name?esc(ex.name)+'<span class="mtag">'+(isCustom?'Custom':muscleOf(ex.name))+'</span>':'Choose exercise')+'</span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>'
       +'</div>'
       +'<div style="display:flex;align-items:center;justify-content:space-between;">'
       +'<div style="display:flex;align-items:center;gap:12px;">'
@@ -1029,34 +1098,7 @@ function renderProgress(){
   S.pchart=new Chart(ctx,{type:'line',data:{labels:pts.map(p=>new Date(p.date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})),datasets:[{label:'Best set',data:pts.map(p=>p.val),borderColor:tv('--accent'),backgroundColor:tv('--adim'),fill:true,tension:.35,pointRadius:5,pointBackgroundColor:tv('--accent'),pointBorderColor:tv('--bg2'),pointBorderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tv('--text2'),font:{size:11},maxRotation:45,autoSkip:true},grid:{color:tv('--grid')},border:{color:tv('--border2')}},y:{ticks:{color:tv('--text2'),font:{size:11}},grid:{color:tv('--grid')},border:{color:tv('--border2')}}}}});
 }
 
-/* ═══ LEADERBOARD ═══ */
-function renderLbSetup(){
-  const sel=document.getElementById('lb-sel');
-  const exs=allEx();
-  if(!exs.length){ sel.innerHTML='<option>No exercises yet</option>'; document.getElementById('lb-content').innerHTML='<div class="empty"><p>No data yet.</p></div>'; return; }
-  const cur=sel.value;
-  sel.innerHTML=exs.map(e=>`<option value="${e}"${e===cur?' selected':''}>${e}</option>`).join('');
-  renderLeaderboard();
-}
-function renderLeaderboard(){
-  const ex=document.getElementById('lb-sel').value; if(!ex)return;
-  const scores={};
-  S.allWorkouts.forEach(w=>{ const f=w.exercises.find(e=>e.name===ex); if(f){ const b=bset(f.sets),h=hvst(f.sets); if(!scores[w.username]||b>scores[w.username].bs) scores[w.username]={bs:Math.round(b),hw:h}; } });
-  const ranked=Object.entries(scores).sort((a,b)=>b[1].bs-a[1].bs);
-  const c=document.getElementById('lb-content');
-  if(!ranked.length){ c.innerHTML='<div class="empty"><p>Nobody has logged this lift yet.</p></div>'; return; }
-  const rc=['r1','r2','r3'],rl=['1st','2nd','3rd'];
-  c.innerHTML=ranked.map(([name,d],i)=>`
-    <div class="lbrow">
-      <div class="lbrank ${rc[i]||''}">${rl[i]||(i+1)+'th'}</div>
-      <div class="avatar" style="width:36px;height:36px;font-size:13px;background:${abg(name)};color:${afg(name)}">${ini(name)}</div>
-      <div style="flex:1;">
-        <div style="font-weight:600;font-size:15px;">${name}${name===S.user?' <span style="color:var(--accent);font-size:11px;">you</span>':''}</div>
-        <div style="font-size:12px;color:var(--text2);">Heaviest: ${d.hw}kg</div>
-      </div>
-      <div><div class="lbscore">${d.bs}</div><div class="lbunit">kg \u00d7 reps</div></div>
-    </div>`).join('')+`<p style="font-size:12px;color:var(--text3);margin-top:12px;">Ranked by best set volume (weight \u00d7 reps).</p>`;
-}
+/* ═══ DASHBOARD (in v3 block) ═══ */
 
 /* ═══ TABS ═══ */
 function switchTab(tab,btn){
@@ -1068,12 +1110,137 @@ function switchTab(tab,btn){
   if(tab==='stats') renderStats();
   if(tab==='history') renderHistory();
   if(tab==='progress') renderProgressSetup();
-  if(tab==='lb'){ S.allWorkouts.length||dbGetAllWorkouts().then(d=>{ S.allWorkouts=d; renderLbSetup(); }); renderLbSetup(); }
+  if(tab==='dash') renderDash();
 }
+
+
+/* ═══ v3: TEMPLATES ═══ */
+const E=(name,sets)=>({name,sets});
+const TPL=[
+ {id:'fb3',days:3,name:'Full Body',desc:'Every muscle 3x a week. Short sessions, great for busy weeks.',wd:[6,1,3],split:[
+  ['Full Body A',[E('Squat',3),E('Incline DB press',3),E('Lat pulldown',3),E('Lateral raise',3),E('Barbell curl',2),E('Tricep pushdown',2)]],
+  ['Full Body B',[E('Romanian deadlift',3),E('DB shoulder press',3),E('Chest supported row',3),E('Cable lateral raise',3),E('Incline DB curl',2),E('Overhead tricep extension',2)]],
+  ['Full Body C',[E('Leg press',3),E('Incline smith press',3),E('Neutral grip pulldown',3),E('Lateral raise',3),E('Hammer curl',2),E('Leg curl',2)]]]},
+ {id:'ppl3',days:3,name:'Push Pull Legs',desc:'The classic. Each muscle once a week with higher volume per session.',wd:[6,1,3],split:[
+  ['Push',[E('Incline DB press',3),E('Machine chest press',2),E('Cable fly',2),E('Lateral raise',3),E('Tricep pushdown',2),E('Overhead tricep extension',2)]],
+  ['Pull',[E('Lat pulldown',3),E('Chest supported row',3),E('Seated cable row',2),E('Reverse pec deck',2),E('Barbell curl',2),E('Hammer curl',2)]],
+  ['Legs',[E('Squat',3),E('Romanian deadlift',3),E('Leg extension',2),E('Leg curl',2),E('Calf raise',3)]]]},
+ {id:'ul4',days:4,name:'Upper / Lower',desc:'Balanced and proven. Everything twice a week.',wd:[6,0,2,3],split:[
+  ['Upper A',[E('Incline DB press',3),E('Lat pulldown',3),E('Chest supported row',2),E('Lateral raise',3),E('Barbell curl',2),E('Tricep pushdown',2)]],
+  ['Lower A',[E('Squat',3),E('Romanian deadlift',3),E('Leg extension',2),E('Leg curl',2),E('Calf raise',3)]],
+  ['Upper B',[E('Incline smith press',3),E('Neutral grip pulldown',3),E('Seated cable row',2),E('Cable lateral raise',3),E('Incline DB curl',2),E('Overhead tricep extension',2)]],
+  ['Lower B',[E('Leg press',3),E('Seated leg curl',3),E('Bulgarian split squat',2),E('Back extension',2),E('Calf raise',3)]]]},
+ {id:'sa4',days:4,name:'Shoulders & Arms',desc:'Upper, arms, lower, arms. Extra delt, biceps and forearm work.',wd:[6,0,2,3],split:[
+  ['Upper',[E('Lat pulldown',3),E('Incline DB press',3),E('Chest supported row',3),E('Cable fly',2),E('Shrugs',3),E('Lateral raise',3)]],
+  ['Arms & Shoulders A',[E('Cable lateral raise',3),E('Barbell curl',3),E('Incline DB curl',3),E('Single arm pushdown',3),E('Hammer curl',3),E('Reverse pec deck',2)]],
+  ['Lower',[E('Squat',3),E('Romanian deadlift',3),E('Leg extension',3),E('Leg curl',3),E('Calf raise',3)]],
+  ['Arms & Shoulders B',[E('Incline bench DB lateral raise',3),E('Bayesian curl',3),E('Preacher curl',3),E('Overhead tricep extension',3),E('Reverse cable curl',3),E('Wrist curl',2)]]]},
+ {id:'yoke5',days:5,name:'Yoke & Arms',desc:'Two upper, two arms + shoulders, one leg day. Built for wide delts, big traps, arms and forearms.',wd:[6,1,2,3,4],split:[
+  ['Upper A',[E('Cable lateral raise',3),E('Lat pulldown',2),E('Neutral grip pulldown',2),E('H machine row',2),E('Chest supported row',2),E('Incline DB press',2),E('Incline smith press',2),E('Reverse pec deck',2),E('Shrugs',3)]],
+  ['Arms & Shoulders A',[E('Incline bench DB lateral raise',3),E('Barbell curl',3),E('Incline DB curl',3),E('Single arm pushdown',3),E('Hammer curl',3),E('Reverse wrist curl',3)]],
+  ['Upper B',[E('Cable lateral raise',3),E('Lat pulldown',2),E('Neutral grip pulldown',2),E('H machine row',2),E('Chest supported row',2),E('Incline DB press',2),E('Cable fly',2),E('Reverse pec deck',2),E('Shrugs',3)]],
+  ['Lower',[E('Squat',3),E('Romanian deadlift',3),E('Leg extension',3),E('Leg curl',3),E('Calf raise',3),E('Farmer\'s carry',3)]],
+  ['Arms & Shoulders B',[E('Incline bench DB lateral raise',3),E('Incline DB curl',3),E('Bayesian curl',3),E('BTN triceps extension',3),E('Reverse cable curl',3),E('Wrist curl',3)]]]},
+ {id:'pplul5',days:5,name:'PPL + Upper / Lower',desc:'Push, pull, legs, then upper and lower. High frequency, all-round growth.',wd:[6,0,1,3,4],split:[
+  ['Push',[E('Incline DB press',3),E('Machine chest press',2),E('Cable fly',2),E('Lateral raise',3),E('Tricep pushdown',2),E('Overhead tricep extension',2)]],
+  ['Pull',[E('Lat pulldown',3),E('Chest supported row',3),E('Seated cable row',2),E('Reverse pec deck',2),E('Barbell curl',2),E('Hammer curl',2)]],
+  ['Legs',[E('Squat',3),E('Romanian deadlift',3),E('Leg extension',2),E('Leg curl',2),E('Calf raise',3)]],
+  ['Upper',[E('Incline smith press',3),E('Neutral grip pulldown',3),E('Seated cable row',2),E('Cable lateral raise',3),E('Incline DB curl',2),E('Overhead tricep extension',2)]],
+  ['Lower',[E('Leg press',3),E('Seated leg curl',3),E('Bulgarian split squat',2),E('Calf raise',3)]]]}
+];
+function renderTemplates(){
+  const el=document.getElementById('bm-tpl'); if(!el) return;
+  el.innerHTML=[3,4,5].map(n=>`<div class="tpl-sec">${n} days a week</div>`+TPL.filter(t=>t.days===n).map(t=>{
+    const sets=t.split.reduce((a,d)=>a+d[1].reduce((b,e)=>b+e.sets,0),0);
+    return`<div class="tpl" onclick="useTemplate('${t.id}')"><div class="tpl-top"><div class="tpl-name">${t.name}</div><span class="tpl-days">${n} days · ${sets} sets</span></div>
+      <div class="tpl-desc">${t.desc}</div><div class="tpl-chips">${t.split.map((d,i)=>`<span>${t.wd&&lang()!=='fa'?WD_EN_S[t.wd[i]]+' · ':''}${d[0]}</span>`).join('')}</div></div>`; }).join('')).join('');
+}
+function setBMode(m){ document.getElementById('mode-tpl').classList.toggle('on',m==='tpl'); document.getElementById('mode-custom').classList.toggle('on',m==='custom');
+  document.getElementById('bm-tpl').style.display=m==='tpl'?'':'none'; document.getElementById('bm-custom').style.display=m==='custom'?'':'none'; if(m==='tpl') renderTemplates(); }
+function useTemplate(id){ const t=TPL.find(x=>x.id===id); if(!t) return;
+  S.bprog=t.split.map((d,i)=>({label:'Day '+(i+1),name:d[0],wd:t.wd?t.wd[i]:null,exercises:d[1].map(e=>({name:e.name,sets:e.sets}))}));
+  S.bcur=0; showReview(); toast(t.name+' loaded. Edit anything you like.','ok'); }
+function openTemplates(){ showPage('pg-builder'); showBS(1); setBMode('tpl'); document.getElementById('bs1-cancel').style.display=S.prog?'':'none'; window.scrollTo(0,0); }
+function cancelBuilder(){ showPage('pg-main'); switchTab('today',document.getElementById('nav-today')); }
+
+/* ═══ v3: EXERCISE PICKER ═══ */
+S.exPick={ei:null,q:'',g:'All'};
+function openExSheet(ei){ S.exPick={ei,q:'',g:'All'}; const sh=document.getElementById('exsheet'); sh.classList.add('open'); document.getElementById('ex-q').value=''; renderExSheet(); setTimeout(()=>{ if(window.innerWidth>700) document.getElementById('ex-q').focus(); },50); }
+function closeExSheet(){ document.getElementById('exsheet').classList.remove('open'); }
+function renderExSheet(){
+  const {q,g,ei}=S.exPick, ql=q.trim().toLowerCase(), cur=(S.bprog[S.bcur]&&S.bprog[S.bcur].exercises[ei]||{}).name;
+  document.getElementById('ex-chips').innerHTML=['All',...EX_LIB.map(x=>x[0])].map(c=>`<button class="chip${c===g?' on':''}" onclick="S.exPick.g='${c.replace(/'/g,"\\'")}';renderExSheet()">${esc(c)}</button>`).join('');
+  const used=new Set(S.bprog[S.bcur].exercises.map(e=>e.name));
+  let html='';
+  EX_LIB.forEach(([grp,list])=>{ if(g!=='All'&&g!==grp) return; const items=list.filter(e=>!ql||e.toLowerCase().includes(ql)); if(!items.length) return;
+    html+=`<div class="exgrp">${esc(grp)}</div>`+items.map(e=>`<div class="exitem${e===cur?' cur':''}" onclick="pickEx(decodeURIComponent('${encodeURIComponent(e)}'))"><span>${esc(e)}</span><small>${e===cur?'Selected':used.has(e)?'In this day':''}</small></div>`).join(''); });
+  if(ql&&!EX_LIST.some(e=>e.toLowerCase()===ql)) html=`<div class="exitem" style="color:var(--accent);font-weight:600;" onclick="pickEx(document.getElementById('ex-q').value.trim())"><span>+ Add "${esc(q.trim())}" as a custom exercise</span></div>`+html;
+  if(!html) html='<div class="empty"><p>No exercises found.</p></div>';
+  document.getElementById('ex-list').innerHTML=html;
+}
+function pickEx(name){ if(!name) return; const ex=S.bprog[S.bcur].exercises[S.exPick.ei]; if(ex) ex.name=name; closeExSheet(); paintBEL(); }
+
+/* ═══ v3: DASHBOARD ═══ */
+S.dash={period:84,g:'All'};
+function e1rm(sets){ return (sets||[]).reduce((m,x)=>{ const w=parseFloat(x.w)||0, r=parseInt(x.r)||0; return (w>0&&r>0)?Math.max(m,w*(1+r/30)):m; },0); }
+function topSet(sets){ let b=null,bv=0; (sets||[]).forEach(x=>{ const w=parseFloat(x.w)||0,r=parseInt(x.r)||0,v=w*(1+r/30); if(w>0&&r>0&&v>bv){bv=v;b=x;} }); return b; }
+function sparkSVG(vals){ if(vals.length<2) return '<svg class="spark" viewBox="0 0 92 40"><line x1="4" y1="20" x2="88" y2="20" stroke="var(--border2)" stroke-dasharray="3 3"/></svg>';
+  const mn=Math.min(...vals),mx=Math.max(...vals),rg=mx-mn||1; const pts=vals.map((v,i)=>[4+i*(84/(vals.length-1)),34-((v-mn)/rg)*28]);
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' '); const last=pts[pts.length-1];
+  return`<svg class="spark" viewBox="0 0 92 40"><path d="${d} L${last[0].toFixed(1)} 40 L4 40 Z" fill="var(--adim)"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3" fill="var(--accent)" stroke="var(--bg2)" stroke-width="1.5"/></svg>`; }
+function renderDash(){
+  const el=document.getElementById('dash-content'); const {period,g}=S.dash;
+  const cut=period?ymd(new Date(Date.now()-period*86400000)):'0000';
+  const wks=[...userWks()].reverse().filter(w=>w.date>=cut);
+  const byEx={};
+  wks.forEach(w=>w.exercises.forEach(e=>{ const v=e1rm(e.sets); if(v>0){ (byEx[e.name]=byEx[e.name]||[]).push({date:w.date,v,top:topSet(e.sets)}); } }));
+  let lifts=Object.entries(byEx).map(([name,pts])=>{ const first=pts[0].v,last=pts[pts.length-1].v,best=Math.max(...pts.map(p=>p.v));
+    const chg=first>0?(last-first)/first*100:0; const n=pts.length;
+    const stalled=n>=4&&Math.max(...pts.slice(-3).map(p=>p.v))<=Math.max(...pts.slice(0,-3).map(p=>p.v));
+    return {name,pts,first,last,best,chg,n,stalled,m:muscleOf(name),lastDate:pts[n-1].date}; });
+  const groups=['All',...EX_LIB.map(x=>x[0]).filter(gr=>lifts.some(l=>l.m===gr)),...(lifts.some(l=>l.m==='Other')?['Other']:[])];
+  const shown=lifts.filter(l=>g==='All'||l.m===g).sort((a,b)=>b.lastDate.localeCompare(a.lastDate)||b.chg-a.chg);
+  const multi=lifts.filter(l=>l.n>=2), up=multi.filter(l=>l.chg>0.5).length;
+  const avg=multi.length?multi.reduce((a,l)=>a+l.chg,0)/multi.length:0;
+  const sessions=new Set(wks.map(w=>w.date+'|'+w.pdayIdx)).size;
+  const per=[[28,'4W'],[84,'12W'],[182,'6M'],[0,'All']];
+  const best=[...multi].sort((a,b)=>b.chg-a.chg)[0];
+  el.innerHTML=`
+    <div class="rise" style="--d:0;display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px;gap:10px;">
+      <div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:34px;line-height:1;">Progress<br><span style="color:var(--accent)">dashboard</span></div></div>
+      <div class="seg" style="margin:0;min-width:180px;">${per.map(([d,l])=>`<button class="${period===d?'on':''}" onclick="S.dash.period=${d};renderDash()">${l}</button>`).join('')}</div>
+    </div>
+    <div class="tiles rise" style="--d:1">
+      <div class="tile"><div class="tile-v">${sessions}</div><div class="tile-l">Sessions</div></div>
+      <div class="tile"><div class="tile-v">${up}<small>/ ${multi.length}</small></div><div class="tile-l">Lifts going up</div></div>
+      <div class="tile"><div class="tile-v" style="color:${avg>=0?'var(--good)':'var(--danger)'}">${avg>=0?'+':''}${avg.toFixed(1)}<small>%</small></div><div class="tile-l">Avg strength change</div></div>
+    </div>
+    ${best&&best.chg>0?`<div class="sbanner rise" style="--d:2;display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text2);font-weight:600;">Top mover</div><div style="font-weight:600;font-size:15px;margin-top:2px;">${esc(best.name)}</div></div><div class="sband" style="font-size:28px;color:var(--good);">+${best.chg.toFixed(1)}%</div></div>`:''}
+    <div class="chiprow rise" style="--d:3;margin-bottom:8px;">${groups.map(c=>`<button class="chip${c===g?' on':''}" onclick="S.dash.g='${c.replace(/'/g,"\\'")}';renderDash()">${esc(c)}</button>`).join('')}</div>
+    <div style="font-size:11px;color:var(--text3);margin:2px 0 10px;">Estimated 1-rep max from your best set each session. Tap a lift for the full chart.</div>
+    ${shown.length?shown.map((l,i)=>{ const t=l.pts[l.pts.length-1].top; const cls=l.n<2?'eq':l.chg>0.5?'up':l.chg<-0.5?'dn':'eq';
+      return`<div class="dash-card rise" style="--d:${Math.min(4+i,14)}" onclick="openProgressFor(decodeURIComponent('${encodeURIComponent(l.name)}'))">
+        <div style="min-width:0;"><div class="dash-n">${esc(l.name)}</div>
+          <div class="dash-sub">${esc(l.m)} · ${l.n} session${l.n!==1?'s':''}${t?` · last ${t.w}kg × ${t.r}`:''}</div>
+          <div class="dash-row"><div class="dash-e1">${Math.round(l.last)}<small>kg e1RM</small></div>${l.n>=2?`<span class="dchg ${cls}">${l.chg>=0?'▲ +':'▼ '}${l.chg.toFixed(1)}%</span>`:'<span class="dchg eq">New</span>'}${l.stalled?'<span class="stall">Stalled</span>':''}</div></div>
+        ${sparkSVG(l.pts.map(p=>p.v))}</div>`; }).join('')
+      :`<div class="empty"><p>${lifts.length?'No lifts in this group yet.':'Log a few sessions and your progress shows up here.'}</p></div>`}`;
+}
+function openProgressFor(name){ switchTab('progress',document.getElementById('nav-progress')); const sel=document.getElementById('prog-sel'); if([...sel.options].some(o=>o.value===name)){ sel.value=name; renderProgress(); } }
 
 /* ═══ BOOT ═══ */
 checkAutoLogin();
 </script>
+<div class="exsheet" id="exsheet" onclick="if(event.target===this)closeExSheet()">
+  <div class="exsheet-p" role="dialog" aria-label="Choose an exercise">
+    <div class="exsheet-h">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="thm-title" style="margin:0;">EXERCISES</div><button class="btn btg btsm" onclick="closeExSheet()">Close</button></div>
+      <input type="text" id="ex-q" placeholder="Search or type a custom exercise..." oninput="S.exPick.q=this.value;renderExSheet()">
+      <div class="chiprow" id="ex-chips"></div>
+    </div>
+    <div class="exlist" id="ex-list"></div>
+  </div>
+</div>
 <div class="thm-sheet" id="thm-sheet" onclick="if(event.target===this)closeThemes()">
   <div class="thm-panel" role="dialog" aria-label="Choose a theme">
     <div style="display:flex;justify-content:space-between;align-items:center;"><div class="thm-title">THEME</div><button class="btn btg btsm" onclick="closeThemes()">Done</button></div>
@@ -1097,7 +1264,7 @@ function setTheme(id){document.documentElement.setAttribute('data-theme',id);try
   try{const a=document.getElementById('hav');if(a&&S&&S.user){const n=(typeof S.user==='string'?S.user:(S.user.name||''));if(n){a.style.background=abg(n);a.style.color=afg(n);}}}catch(e){}
   try{if(document.getElementById('tab-progress').classList.contains('active'))renderProgress();}catch(e){}
   try{if(document.getElementById('pg-main').classList.contains('active')&&document.getElementById('tab-today').classList.contains('active'))renderToday();}catch(e){}
-  try{if(document.getElementById('tab-lb').classList.contains('active'))renderLeaderboard();}catch(e){}
+  try{if(document.getElementById('tab-dash').classList.contains('active'))renderDash();}catch(e){}
 }
 </script>
 </body>
